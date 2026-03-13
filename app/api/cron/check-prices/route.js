@@ -50,8 +50,8 @@ export async function POST(request) {
           continue;
         }
 
-        const newPrice = parseFloat(productData.currentPrice);
-        const oldPrice = parseFloat(product.current_price);
+        const oldPrice = parseFloat(productData.currentPrice);
+        const newPrice = parseFloat(product.current_price);
 
         await supabase
           .from("products")
@@ -74,10 +74,11 @@ export async function POST(request) {
           results.priceChanges++;
 
           if (newPrice < oldPrice) {
-            // const {
-            //   data: { user },
-            // } = await supabase.auth.admin.getUserById(product.user_id);
-
+            const {
+              data: { user },
+            } = await supabase.auth.admin.getUserById(product.user_id);
+                console.log("user", user);
+              
             if (user?.email) {
               const emailResult = await sendPriceDropAlert(
                 user.email,
@@ -110,3 +111,6 @@ export async function POST(request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
+// curl.exe -X POST http://localhost:3000/api/cron/check-prices -H "Authorization: Bearer 523f2083c638ec977689c08eb11cb8aa1ce375d61c9711ae644139d630c24e06"
+// curl.exe -X POST https://dealdropzone.vercel.app/api/cron/check-prices -H "Authorization: Bearer 523f2083c638ec977689c08eb11cb8aa1ce375d61c9711ae644139d630c24e06"
