@@ -41,6 +41,25 @@ const AddProductForm = ({ user }) => {
 
     setLoading(false);
   };
+
+  const handleCronjobLocal=()=>{
+    // curl.exe -X POST http://localhost:3000/api/cron/check-prices -H "Authorization: Bearer 523f2083c638ec977689c08eb11cb8aa1ce375d61c9711ae644139d630c24e06"
+    const url='http://localhost:3000/api/cron/check-prices';
+    fetch(url,{
+      method:"POST",
+      headers:{
+        Authorization: "Bearer 523f2083c638ec977689c08eb11cb8aa1ce375d61c9711ae644139d630c24e06",
+      }
+    }).then(res=>res.json())
+    .then(res=>{
+      console.log('cron res:', res);
+    })
+    .catch(err=> console.log('err:', err))
+
+  }
+   const handleCronjobProd=()=>{
+    
+  }
   return (
     <div>
       <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto">
@@ -79,6 +98,10 @@ const AddProductForm = ({ user }) => {
         isOpen={showAuthModal}
         onClose={() => setShowAuthModal(false)}
       />
+      {/* <div style={{display:"flex", margin:"50px", width:"300px", justifyContent:"space-between", gap:"30px"}}>
+          <Button onClick={handleCronjobLocal}>run cron job localhost</Button>
+          <Button onClick={handleCronjobProd}>run cron job prod</Button>
+          </div> */}
     </div>
   )
 }

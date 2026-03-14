@@ -81,7 +81,7 @@ export async function POST(request) {
               
             if (user?.email) {
               const emailResult = await sendPriceDropAlert(
-                user.email,
+                'aajagekiran@gmail.com',
                 product,
                 oldPrice,
                 newPrice
